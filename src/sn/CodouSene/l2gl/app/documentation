@@ -1,0 +1,25 @@
+
+| # | Comportement | Groupe | Signature pressentie (Lambda) | Interface Java |
+| **1** | Véhicule disponible ? | Paquet 1 | `(v) -> boolean` | `Predicate<Vehicule>` |
+| **2** | Véhicule en panne ? | Paquet 1 | `(v) -> boolean` | `Predicate<Vehicule>` |
+| **3** | Kilométrage > seuil ? | Paquet 1 | `(v) -> boolean` | `Predicate<Vehicule>` |
+| **4** | Véhicule à réviser ? | Paquet 1 | `(v) -> boolean` | `Predicate<Vehicule>` |
+| **5** | Conducteur autorisé ? | Paquet 1 | `(s) -> boolean` | `Predicate<String>` |
+| **6** | Résumé véhicule | Paquet 2 | `(v) -> String` | `Function<Vehicule, String>` |
+| **7** | Extraire immatriculation | Paquet 2 | `(v) -> String` | `Function<Vehicule, String>` |
+| **8** | Calculer âge du véhicule | Paquet 2 | `(v) -> int` | `ToIntFunction<Vehicule>` |
+| **9** | Coût total entretien | Paquet 2 | `(e) -> int` | `ToIntFunction<Entretien>` |
+| **10** | Marquer en révision | Paquet 3 | `(v) -> void` | `Consumer<Vehicule>` |
+| **11** | Augmenter kilométrage | Paquet 3 | `(v, x) -> void` | `BiConsumer<Vehicule, Integer>` |
+| **12** | Terminer une location | Paquet 3 | `(l) -> void` | `Consumer<Location>` |
+| **13** | Trier par kilométrage | Paquet 4 | `(v1, v2) -> int` | `Comparator<Vehicule>` |
+| **14** | Trier par immatriculation| Paquet 4 | `(v1, v2) -> int` | `Comparator<Vehicule>` |
+
+---
+
+## 💡 Conclusion / Réponse à la question
+**Pourquoi 14 comportements peuvent être couverts par seulement 4 interfaces ?**
+
+C'est parce qu'une interface fonctionnelle ne définit pas **ce que fait** le code (la logique), mais seulement sa **forme** (les entrées et la sortie).
+Tant que plusieurs actions partagent la même structure (par exemple : "Prendre un véhicule et rendre un Vrai/Faux"),
+ elles peuvent toutes utiliser le même type d'interface (`Predicate`). Cela permet de rendre le code générique, réutilisable et très flexible grâce aux expressions Lambdas.
